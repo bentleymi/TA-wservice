@@ -1,0 +1,1 @@
+{"status":"alarm","services_total":124,"running_count":47,"stopped_count":77,"auto_stopped_count":2,"auto_stopped":["RemoteRegistry","sppsvc"],"collected":"2026-12-11T13:58:40Z"}

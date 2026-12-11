@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "2.0.0",
+  "info": {
+    "title": "Windows Service Inventory Add-on",
+    "id": {
+      "group": null,
+      "name": "TA-wservice",
+      "version": "0.0.1"
+    },
+    "author": [
+      {
+        "name": "Michael \"JKat54\" Bentley",
+        "email": "michael@bentleypc.com",
+        "company": "BentleyPC LLC"
+      }
+    ],
+    "releaseDate": "12/11/2026",
+    "description": "Collects Windows service inventory via Win32_Service (Get-CimInstance): total/running/stopped counts plus services configured Automatic but currently Stopped (the systemd --failed analog) as a JSON status event to index=main (sourcetype wservice:status) and flat numeric metrics to index=metrics (sourcetype wservice:metrics), with overview and metrics dashboards. Collectors are PowerShell scripts invoked through batch shims (no Python runtime required on Universal Forwarders).",
+    "classification": {
+      "intendedAudience": "IT",
+      "categories": [
+        "IT Operations"
+      ],
+      "developmentStatus": "Development/Beta"
+    },
+    "commonInformationModels": null,
+    "license": {
+      "name": "Source Available - Free personal use, commercial use requires paid license from BentleyPC LLC",
+      "text": "LICENSE",
+      "uri": null
+    },
+    "privacyPolicy": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "releaseNotes": [
+      {
+        "version": "0.0.1",
+        "date": "12/11/2026",
+        "notes": "Initial release: service inventory via Win32_Service, status and metrics scripted inputs (PowerShell via batch shim), overview and metrics dashboards."
+      }
+    ]
+  }
+}

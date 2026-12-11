@@ -1,0 +1,62 @@
+TA-wservice
+===========
+
+Collects the Windows service inventory via Win32_Service (Get-CimInstance):
+total/running/stopped counts plus services configured Automatic but currently
+Stopped — the Windows analog of `systemctl --failed` — plus a capped list of
+their names (max 10) in the status event.
+
+Emits JSON status events to index=main (sourcetype wservice:status) and flat
+numeric metrics to index=metrics (sourcetype wservice:metrics), with overview
+and metrics dashboards.
+
+Architecture note (Windows family)
+----------------------------------
+Unlike the Linux TA family, the Windows collectors are NOT Python: Splunk
+Universal Forwarders for Windows ship no Python interpreter, so each collector is a
+PowerShell script (.ps1) invoked through a two-line batch shim (.bat) registered as a
+script:// input. Collection logic lives in wservice_common.ps1; status and
+metrics inputs are thin wrappers around it. Golden JSON captures from a live
+Windows Server 2025 VM live in tests/fixtures and are unit-tested on the build
+host (pytest tests/).
+
+Status event shape (index=main, sourcetype=wservice:status)
+-----------------------------------------------------------
+    {"status":"ok|alarm|absent|error","services_total":N,"running_count":N,
+     "stopped_count":N,"auto_stopped_count":N,"auto_stopped":["Name",...],
+     "collected":"<UTC ISO8601>"}
+
+- status: "alarm" when any Automatic service is Stopped, "absent" when no
+  services are visible, "error" when collection itself fails (see also the
+  collect_error eventtype).
+- auto_stopped: up to 10 service names configured Automatic but Stopped.
+
+Metrics event shape (index=metrics, sourcetype=wservice:metrics)
+----------------------------------------------------------------
+    {"services_total":N,"running_count":N,"stopped_count":N,
+     "auto_stopped_count":N}
+
+Index-time config: props.conf sets INDEXED_EXTRACTIONS = json (lowercase!) and
+KV_MODE = none for the metrics sourcetype, TRANSFORMS metric_name="wservice",
+and METRIC-SCHEMA-TRANSFORMS with measures _NUMS_EXCEPT_ host. KV_MODE=json
+alone is search-time only and the metrics indexer silently drops such events.
+
+Deployment
+----------
+1. Copy the TA directory under $SPLUNK_HOME/etc/apps/ (indexer/receiver AND
+   every forwarder collecting).
+2. Windows forwarders: after copying over a network share or scp, run
+   `icacls <TA-dir> /reset /t /c /q` — the SplunkForwarder service runs as the
+   virtual account NT SERVICE\SplunkForwarder and needs inherited ACEs; files
+   arriving from a Linux host keep source ACLs and the batch shims fail with
+   "Access is denied".
+3. Batch shims must have CRLF line endings.
+4. Restart the forwarder with a clean stop/start (Restart-Service can no-op on
+   Windows; verify the splunkd PID changed).
+5. Verify: `| mstats avg("wservice.*") where index=metrics` and
+   `search index=main sourcetype=wservice:status`.
+
+License
+-------
+Source-available; see LICENSE. Commercial use requires a paid license from
+BentleyPC LLC.
