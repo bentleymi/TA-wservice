@@ -1,0 +1,7 @@
+<application>
+  <nav>
+    <view name="wservice_overview" />
+    <view name="wservice_metrics" />
+    <search label="TA-wservice Events" search="search index=main sourcetype=wservice:status" />
+  </nav>
+</application>
