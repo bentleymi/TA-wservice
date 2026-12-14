@@ -5,7 +5,7 @@
     <panel>
       <title>Hosts reporting (latest 15m)</title>
       <single>
-        <search>index=main sourcetype=wservice:status earliest=-15m | dc host</search>
+        <search>index=main sourcetype=wservice:status earliest=-15m | stats dc(host) as hosts</search>
         <option name="underLabel">distinct hosts with fresh wservice:status events</option>
       </single>
     </panel>
