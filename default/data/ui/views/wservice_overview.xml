@@ -5,24 +5,30 @@
     <panel>
       <title>Hosts reporting (latest 15m)</title>
       <single>
-        <search>index=main sourcetype=wservice:status earliest=-15m | stats dc(host) as hosts</search>
+        <search>
+          <query>index=main sourcetype=wservice:status earliest=-15m | stats dc(host) as hosts</query>
+        </search>
         <option name="underLabel">distinct hosts with fresh wservice:status events</option>
       </single>
     </panel>
     <panel>
       <title>Worst status (latest per host)</title>
       <table>
-        <search>index=main sourcetype=wservice:status earliest=-15m | stats latest(status) as status latest(services_total) as services latest(auto_stopped_count) as auto_stopped latest(collected) as collected by host | sort -status</search>
+        <search>
+          <query>index=main sourcetype=wservice:status earliest=-15m | stats latest(status) as status latest(services_total) as services latest(auto_stopped_count) as auto_stopped latest(collected) as collected by host | sort -status</query>
+        </search>
         <option name="drilldown">none</option>
       </table>
     </panel>
     <panel>
       <title>Automatic but stopped (latest per host)</title>
       <table>
-        <search>index=main sourcetype=wservice:status earliest=-1h auto_stopped_count&gt;0
+        <search>
+          <query>index=main sourcetype=wservice:status earliest=-1h auto_stopped_count&gt;0
 | sort - _time
 | stats values(auto_stopped) as auto_stopped by host
-| eval auto_stopped=mvjoin(mvmap(auto_stopped, auto_stopped), ", ")</search>
+| eval auto_stopped=mvjoin(mvmap(auto_stopped, auto_stopped), ", ")</query>
+        </search>
         <option name="drilldown">none</option>
       </table>
     </panel>
@@ -31,9 +37,11 @@
     <panel>
       <title>Service counts per host (running vs stopped)</title>
       <chart>
-        <search>index=main sourcetype=wservice:status earliest=-1h
+        <search>
+          <query>index=main sourcetype=wservice:status earliest=-1h
 | sort - _time by host
-| stats first(running_count) as running first(stopped_count) as stopped first(auto_stopped_count) as auto_stopped by host</search>
+| stats first(running_count) as running first(stopped_count) as stopped first(auto_stopped_count) as auto_stopped by host</query>
+        </search>
         <option name="charting.chart">bar</option>
         <option name="charting.chart.stackMode">stacked</option>
         <option name="charting.drilldown">none</option>
@@ -42,7 +50,9 @@
     <panel>
       <title>Collection errors (eventtype=collect_error, 24h)</title>
       <table>
-        <search>index=main eventtype=collect_error earliest=-24h | stats count latest(_time) as last by host sourcetype | sort -count</search>
+        <search>
+          <query>index=main eventtype=collect_error earliest=-24h | stats count latest(_time) as last by host sourcetype | sort -count</query>
+        </search>
         <option name="drilldown">none</option>
       </table>
     </panel>
