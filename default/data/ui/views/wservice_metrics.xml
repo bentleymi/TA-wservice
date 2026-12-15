@@ -21,8 +21,8 @@
       <title>Running vs stopped service counts</title>
       <chart>
         <search>
-          <query>| mstats avg("wservice.running_count") as "v*running" avg("wservice.stopped_count") as "v*stopped" avg("wservice.services_total") as "v*total" where index=metrics by metric_name span=10m
-| rename v* as "wservice.*"</query>
+          <query>| mstats avg("wservice.running_count") as running avg("wservice.stopped_count") as stopped avg("wservice.services_total") as total where index=metrics by metric_name span=10m
+| rename running as "wservice.running_count" stopped as "wservice.stopped_count" total as "wservice.services_total"</query>
           <done/>
         </search>
         <option name="charting.chart">line</option>
@@ -34,8 +34,8 @@
       <title>Automatic but stopped count (fail signal)</title>
       <chart>
         <search>
-          <query>| mstats avg("wservice.auto_stopped_count") as "v*" where index=metrics by metric_name span=10m
-| rename v* as "wservice.*"</query>
+          <query>| mstats avg("wservice.auto_stopped_count") as auto_stopped where index=metrics by metric_name span=10m
+| rename auto_stopped as "wservice.auto_stopped_count"</query>
           <done/>
         </search>
         <option name="charting.chart">line</option>
