@@ -27,7 +27,15 @@
       </single>
     </panel>
     <panel depends="$wservice_lic_ok$">
-      <html><![CDATA[<p style="color:#2e7d32;font-weight:bold">This host is licensed for TA-wservice. Thanks for supporting BentleyPC development!</p>]]></html>
+      <title>Licensed</title>
+      <single>
+        <search>
+          <query>| makeresults | eval value="Licensed" | fields value</query>
+        </search>
+        <option name="drilldown">none</option>
+        <option name="mapping">[{"color":"#2e7d32","value":"Licensed"}]</option>
+        <option name="underLabel">Thanks for supporting BentleyPC development!</option>
+      </single>
     </panel>
     <panel depends="$wservice_lic_missing$">
       <title>Commercial use of TA-wservice requires a paid license (evaluation, personal, lab use free)</title>
