@@ -3,5 +3,6 @@
     <view name="wservice_overview" />
     <view name="wservice_metrics" />
     <search label="TA-wservice Events" search="index=main sourcetype=wservice:status" />
+    <view name="license" />
   </nav>
 </application>

@@ -55,6 +55,9 @@ Deployment
    Windows; verify the splunkd PID changed).
 5. Verify: `| mstats avg("wservice.*") where index=metrics` and
    `search index=main sourcetype=wservice:status`.
+6. Linux indexers/receivers: disable the .bat collector inputs and enable the
+   Python license beacon (license_beacon.py) via local/inputs.conf - the batch
+   shims are Windows-only and fail with "Permission denied" on Linux.
 
 License
 -------

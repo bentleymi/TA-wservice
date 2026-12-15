@@ -5,7 +5,7 @@
     "id": {
       "group": null,
       "name": "TA-wservice",
-      "version": "0.0.1"
+      "version": "0.0.2"
     },
     "author": [
       {
@@ -14,7 +14,7 @@
         "company": "BentleyPC LLC"
       }
     ],
-    "releaseDate": "12/11/2026",
+    "releaseDate": "12/15/2026",
     "description": "Collects Windows service inventory via Win32_Service (Get-CimInstance): total/running/stopped counts plus services configured Automatic but currently Stopped (the systemd --failed analog) as a JSON status event to index=main (sourcetype wservice:status) and flat numeric metrics to index=metrics (sourcetype wservice:metrics), with overview and metrics dashboards. Collectors are PowerShell scripts invoked through batch shims (no Python runtime required on Universal Forwarders).",
     "classification": {
       "intendedAudience": "IT",
@@ -35,6 +35,11 @@
       "uri": null
     },
     "releaseNotes": [
+      {
+        "version": "0.0.2",
+        "date": "12/15/2026",
+        "notes": "Added license stack: hourly PowerShell usage beacon, License key page with save/verify controller, TA-LIC-VIZ license status panels on the overview and metrics dashboards, buy/terms redirect pages."
+      },
       {
         "version": "0.0.1",
         "date": "12/11/2026",
