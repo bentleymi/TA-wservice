@@ -20,7 +20,10 @@
           </done>
         </search>
         <option name="mapping">[{"color":"#2e7d32","value":"Licensed"},{"color":"#c62828","value":"Unlicensed"}]</option>
-        <option name="underLabel">key beacon within 24h &lt;a href="/app/TA-wservice/license"&gt;enter key&lt;/a&gt;</option>
+        <option name="underLabel">key beacon within 24h - click to open the License page</option>
+        <drilldown>
+          <link>/app/TA-wservice/license</link>
+        </drilldown>
       </single>
     </panel>
     <panel depends="$wservice_lic_ok$">
