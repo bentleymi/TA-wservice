@@ -34,17 +34,10 @@
       "text": null,
       "uri": null
     },
-    "releaseNotes": [
-      {
-        "version": "0.0.2",
-        "date": "12/15/2026",
-        "notes": "Added license stack: hourly PowerShell usage beacon, License key page with save/verify controller, TA-LIC-VIZ license status panels on the overview and metrics dashboards, buy/terms redirect pages."
-      },
-      {
-        "version": "0.0.1",
-        "date": "12/11/2026",
-        "notes": "Initial release: service inventory via Win32_Service, status and metrics scripted inputs (PowerShell via batch shim), overview and metrics dashboards."
-      }
-    ]
+    "releaseNotes": {
+      "version": "0.0.1",
+      "date": "12/11/2026",
+      "notes": "Initial release: service inventory via Win32_Service, status and metrics scripted inputs (PowerShell via batch shim), overview and metrics dashboards."
+    }
   }
 }
