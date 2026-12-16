@@ -35,9 +35,22 @@
       "uri": null
     },
     "releaseNotes": {
-      "version": "0.0.1",
-      "date": "12/11/2026",
-      "notes": "Initial release: service inventory via Win32_Service, status and metrics scripted inputs (PowerShell via batch shim), overview and metrics dashboards."
+      "name": "0.0.2",
+      "text": "Initial release: service inventory via Win32_Service, status and metrics scripted inputs (PowerShell via batch shim), overview and metrics dashboards.",
+      "uri": null
     }
-  }
+  },
+  "dependencies": null,
+  "incompatibleApps": null,
+  "inputGroups": null,
+  "platformRequirements": null,
+  "tasks": null,
+  "supportedDeployments": [
+    "_standalone",
+    "_distributed"
+  ],
+  "targetWorkloads": [
+    "_search_heads",
+    "_indexers"
+  ]
 }
