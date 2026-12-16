@@ -14,14 +14,14 @@
         "company": "BentleyPC LLC"
       }
     ],
-    "releaseDate": "12/15/2026",
+    "releaseDate": "11/16/2026",
     "description": "Collects Windows service inventory via Win32_Service (Get-CimInstance): total/running/stopped counts plus services configured Automatic but currently Stopped (the systemd --failed analog) as a JSON status event to index=main (sourcetype wservice:status) and flat numeric metrics to index=metrics (sourcetype wservice:metrics), with overview and metrics dashboards. Collectors are PowerShell scripts invoked through batch shims (no Python runtime required on Universal Forwarders).",
     "classification": {
       "intendedAudience": "IT",
       "categories": [
         "IT Operations"
       ],
-      "developmentStatus": "Development/Beta"
+      "developmentStatus": "Production/Latest"
     },
     "commonInformationModels": null,
     "license": {
@@ -35,8 +35,8 @@
       "uri": null
     },
     "releaseNotes": {
-      "name": "0.0.2",
-      "text": "Initial release: service inventory via Win32_Service, status and metrics scripted inputs (PowerShell via batch shim), overview and metrics dashboards.",
+      "name": null,
+      "text": null,
       "uri": null
     }
   },
